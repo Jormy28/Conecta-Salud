@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión | Conecta Salud</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="login-body">
+  <!-- DISEÑO INCLUSIVO: Enlace de salto para lectores de pantalla -->
+  <a href="#login-principal" class="saltar-contenido">Saltar al formulario de ingreso</a>
+
+  <!-- BARRA SUPERIOR: Controles inclusivos (Modo Claro/Oscuro y Tamaño de Letra +A/-A) -->
+  <header class="login-topbar">
+    <button type="button" id="btn-tema" class="btn-a11y" onclick="alternarTema()" aria-label="Cambiar entre modo claro y oscuro">
+      🌙 Oscuro
+    </button>
+    <div class="accesibilidad-controles" role="group" aria-label="Tamaño de letra inclusivo">
+      <button type="button" class="btn-a11y" onclick="cambiarTamanoLetra(1)" aria-label="Aumentar tamaño de letra">+A</button>
+      <button type="button" class="btn-a11y" onclick="cambiarTamanoLetra(-1)" aria-label="Disminuir tamaño de letra">-A</button>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR CENTRAL DE INICIO DE SESIÓN -->
+  <main id="login-principal" class="login-card">
+    <div class="marca-login">
+      <h1>🩺 Conecta Salud</h1>
+      <p>Plataforma integral de atención médica y gestión clínica</p>
+    </div>
+
+    <!-- HEURÍSTICA #2 NIELSEN: Coincidencia entre el sistema y el mundo real (Selección clara de rol) -->
+    <p style="font-weight:700; margin-bottom:0.5rem;">1. Selecciona tu perfil de ingreso:</p>
+    <div class="selector-roles" role="group" aria-label="Seleccionar tipo de usuario">
+      <button type="button" class="rol-btn activo" data-rol="paciente" aria-pressed="true">
+        <span>🧑‍⚕️</span>
+        <span>Paciente</span>
+      </button>
+      <button type="button" class="rol-btn" data-rol="doctor" aria-pressed="false">
+        <span>👨‍⚕️</span>
+        <span>Doctor</span>
+      </button>
+      <button type="button" class="rol-btn" data-rol="clinica" aria-pressed="false">
+        <span>🏥</span>
+        <span>Clínica</span>
+      </button>
+    </div>
+
+    <!-- FORMULARIO DE ACCESO CON PREVENCIÓN DE ERRORES (Heurística #5) -->
+    <form id="form-login">
+      <div class="form-grupo">
+        <label for="login-usuario">Correo electrónico o código institucional *</label>
+        <input type="email" id="login-usuario" class="input-control" required placeholder="usuario@conectasalud.pe">
+        <small id="hint-usuario" class="ayuda-formato">Ejemplo: paciente@conectasalud.pe</small>
+      </div>
+
+      <div class="form-grupo">
+        <label for="login-password">Contraseña *</label>
+        <input type="password" id="login-password" class="input-control" required minlength="4" placeholder="••••••••">
+        <small class="ayuda-formato">Mínimo 4 caracteres (puedes usar cualquier clave de prueba).</small>
+      </div>
+
+      <button type="submit" class="btn-primario" style="width:100%; margin-top:0.5rem;">
+        Ingresar a Conecta Salud
+      </button>
+    </form>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

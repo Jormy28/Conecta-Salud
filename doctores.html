@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Doctores | Conecta Salud</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a href="#contenido-doctor" class="saltar-contenido">Saltar al panel médico</a>
+
+  <div class="app-layout">
+    <!-- BARRA LATERAL IZQUIERDA -->
+    <aside class="sidebar" aria-label="Menú lateral de doctores">
+      <div class="sidebar-top">
+        <div class="sidebar-header-controls">
+          <strong>Conecta Salud</strong>
+          <button type="button" id="btn-tema" class="btn-a11y" onclick="alternarTema()">🌙 Oscuro</button>
+        </div>
+
+        <div class="perfil-box">
+          <div class="avatar-circulo">
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=200&q=80" alt="Foto del Doctor">
+          </div>
+          <p><strong>Dr. Carlos Mendoza</strong></p>
+          <small>Panel Médico Activo</small>
+        </div>
+
+        <!-- MENÚ DE 3 OPCIONES SEGÚN BOCETO DE DOCTORES -->
+        <nav aria-label="Opciones del doctor">
+          <ul class="nav-menu">
+            <li>
+              <button type="button" class="nav-btn activo" onclick="activarVista('vista-historia', this)">
+                📋 Historia Clínica
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-btn" onclick="activarVista('vista-notificaciones', this)">
+                🔔 Notificaciones
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-btn" onclick="activarVista('vista-horario', this)">
+                📅 Plan. Horaria
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="btn-secundario">Cerrar sesión / Cambiar rol</a>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <div class="main-wrapper">
+      <header class="top-bar">
+        <div>
+          <h1 style="color:var(--azul-oscuro);">Gestión Médica y Consultas</h1>
+          <p>Revisa tus atenciones recientes, expedientes por código y agenda.</p>
+        </div>
+        <div class="accesibilidad-controles" role="group" aria-label="Tamaño de letra inclusivo">
+          <span style="font-size:0.85rem; font-weight:600;">Tamaño de letra:</span>
+          <button type="button" class="btn-a11y" onclick="cambiarTamanoLetra(1)">+A</button>
+          <button type="button" class="btn-a11y" onclick="cambiarTamanoLetra(-1)">-A</button>
+        </div>
+      </header>
+
+      <main id="contenido-doctor">
+        <!-- VISTA 1: HISTORIA CLÍNICA (Recientes + Búsqueda por código XXX-XXX) -->
+        <section id="vista-historia" class="vista-panel activa">
+          <h2>Consultas Recientes</h2>
+          <p style="margin-bottom:0.75rem;">Haz clic en el estado para alternar entre <strong>Atendido</strong> y <strong>Sin atender</strong> (Heurística #1: Visibilidad del estado).</p>
+
+          <!-- Formulario rápido para agregar atención -->
+          <form id="form-nueva-consulta" class="buscador-box">
+            <input type="text" id="doc-pac-nombre" class="input-control" style="max-width:220px;" required placeholder="Nombre paciente">
+            <input type="text" id="doc-pac-enfermedad" class="input-control" style="max-width:220px;" required placeholder="Síntoma / Enfermedad">
+            <select id="doc-pac-estado" style="max-width:170px;">
+              <option value="Sin atender">Sin atender</option>
+              <option value="Atendido">Atendido</option>
+            </select>
+            <button type="submit" class="btn-primario">+ Registrar</button>
+          </form>
+
+          <div class="tabla-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Paciente</th>
+                  <th>Enfermedad / Motivo</th>
+                  <th>Estado de Consulta</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-recientes-body"></tbody>
+            </table>
+          </div>
+
+          <h2 style="margin-top:1.75rem; margin-bottom:0.5rem;">Búsqueda por Código Paciente (XXX-XXX)</h2>
+          <div class="buscador-box">
+            <label for="buscador-codigo-paciente" class="saltar-contenido">Código del paciente</label>
+            <input type="search" id="buscador-codigo-paciente" class="input-control" placeholder="Ej. PAC-101, PAC-205, PAC-309 o nombre del paciente...">
+          </div>
+          <div id="grid-pacientes-codigo" class="grid-tarjetas"></div>
+        </section>
+
+        <!-- VISTA 2: NOTIFICACIONES PERSONALIZADAS -->
+        <section id="vista-notificaciones" class="vista-panel">
+          <h2 style="margin-bottom:0.75rem;">Notificaciones y Recordatorios Personalizados</h2>
+          <div class="clinica-grid-top">
+            <form id="form-notificacion" class="tarjeta">
+              <div class="form-grupo">
+                <label for="notif-destinatario">Destinatario *</label>
+                <input type="text" id="notif-destinatario" class="input-control" required placeholder="Ej. Rosa Guery (PAC-205)">
+              </div>
+              <div class="form-grupo">
+                <label for="notif-mensaje">Mensaje o recordatorio médico *</label>
+                <textarea id="notif-mensaje" rows="3" required placeholder="Ej. Recordatorio: Traer resultados de laboratorio mañana a las 9:00 AM."></textarea>
+              </div>
+              <button type="submit" class="btn-primario">Enviar recordatorio</button>
+            </form>
+            <div>
+              <h3 style="margin-bottom:0.75rem;">Historial de envíos</h3>
+              <div id="lista-notificaciones">
+                <div class="tarjeta">
+                  <strong>Para: Miguel Salazar (PAC-101)</strong>
+                  <p>Recordatorio de toma de jarabe cada 8 horas durante 5 días.</p>
+                  <small>Enviado hoy, 08:30 AM</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA 3: PLANIFICACIÓN HORARIA (Calendario organizador) -->
+        <section id="vista-horario" class="vista-panel">
+          <h2 style="margin-bottom:0.75rem;">Planificación Horaria y Especialidades</h2>
+          <form id="form-horario" class="buscador-box">
+            <select id="hor-dia" style="max-width:160px;" required>
+              <option value="Lunes">Lunes</option>
+              <option value="Martes">Martes</option>
+              <option value="Miércoles">Miércoles</option>
+              <option value="Jueves">Jueves</option>
+              <option value="Viernes">Viernes</option>
+            </select>
+            <input type="text" id="hor-hora" class="input-control" style="max-width:180px;" required placeholder="Ej. 09:00 - 12:00">
+            <input type="text" id="hor-tipo" class="input-control" style="max-width:220px;" required placeholder="Servicio (Ej. Consulta Externa)">
+            <input type="text" id="hor-especialidad" class="input-control" style="max-width:220px;" required placeholder="Especialidad (Ej. Cardiología)">
+            <button type="submit" class="btn-primario">+ Agregar bloque</button>
+          </form>
+
+          <div id="grid-horarios" class="grid-tarjetas">
+            <article class="tarjeta">
+              <span class="badge-costo">Lunes · 08:00 - 13:00</span>
+              <h3>Cardiología Clínica</h3>
+              <p><strong>Modalidad/Servicio:</strong> Consulta Presencial - Pabellón A</p>
+            </article>
+            <article class="tarjeta">
+              <span class="badge-costo">Miércoles · 15:00 - 18:00</span>
+              <h3>Evaluación Cardiovascular</h3>
+              <p><strong>Modalidad/Servicio:</strong> Teleconsulta y Lectura de Exámenes</p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

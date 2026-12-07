@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión Clínica | Conecta Salud</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a href="#contenido-clinica" class="saltar-contenido">Saltar al panel de la clínica</a>
+
+  <div class="app-layout">
+    <!-- BARRA LATERAL IZQUIERDA -->
+    <aside class="sidebar" aria-label="Menú lateral de clínica">
+      <div class="sidebar-top">
+        <div class="sidebar-header-controls">
+          <strong>Conecta Salud</strong>
+          <button type="button" id="btn-tema" class="btn-a11y" onclick="alternarTema()">🌙 Oscuro</button>
+        </div>
+
+        <div class="perfil-box">
+          <div class="avatar-circulo">🏥</div>
+          <p><strong>Sede Institucional</strong></p>
+          <small>Administrador Clínico</small>
+        </div>
+
+        <!-- MENÚ DE 3 OPCIONES SEGÚN BOCETO DE CLÍNICAS -->
+        <nav aria-label="Opciones de la clínica">
+          <ul class="nav-menu">
+            <li>
+              <button type="button" class="nav-btn activo" onclick="activarVista('vista-mensaje-ayuda', this)">
+                ✉️ Mensaje Ayuda
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-btn" onclick="activarVista('vista-staff', this)">
+                👨‍⚕️ Profesionales
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-btn" onclick="activarVista('vista-tutorial', this)">
+                🎬 Video Tutorial
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- PIE DE SIDEBAR: Facebook, WhatsApp, TikTok según boceto -->
+      <div class="sidebar-footer">
+        <p style="font-weight:700; font-size:0.9rem;">Contáctanos:</p>
+        <div class="redes-links">
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="link-social">📘 Facebook</a>
+          <a href="https://wa.me/51999999999" target="_blank" rel="noopener noreferrer" class="link-social">💬 WhatsApp</a>
+          <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="link-social">🎵 TikTok</a>
+        </div>
+        <a href="index.html" class="btn-secundario" style="margin-top:0.5rem;">Cerrar sesión / Cambiar rol</a>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <div class="main-wrapper">
+      <header class="top-bar">
+        <div>
+          <h1 style="color:var(--azul-oscuro);">Clínica San Juan Bautista</h1>
+          <p>Gestión de tarifarios, foro de atención al paciente y monitoreo médico.</p>
+        </div>
+        <div class="accesibilidad-controles" role="group" aria-label="Tamaño de letra inclusivo">
+          <span style="font-size:0.85rem; font-weight:600;">Tamaño de letra:</span>
+          <button type="button" class="btn-a11y" onclick="cambiarTamanoLetra(1)">+A</button>
+          <button type="button" class="btn-a11y" onclick="cambiarTamanoLetra(-1)">-A</button>
+        </div>
+      </header>
+
+      <main id="contenido-clinica">
+        <!-- VISTA 1: MENSAJE AYUDA (Imagen clínica + Tarifario al costado + Descripción + Foro) -->
+        <section id="vista-mensaje-ayuda" class="vista-panel activa">
+          <div class="clinica-grid-top">
+            <!-- Columna Izquierda: Imagen y Descripción -->
+            <div>
+              <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=900&q=85"
+                   alt="Fachada e instalaciones de la Clínica San Juan Bautista"
+                   style="width:100%; height:260px; object-fit:cover; border-radius:12px; border:2px solid var(--borde-color);">
+              <div style="margin-top:0.85rem;">
+                <h3>Descripción del Centro</h3>
+                <p>Centro especialista en atención integral ambulatoria, diagnóstico por imágenes y emergencias de baja y mediana complejidad con tarifas accesibles.</p>
+              </div>
+            </div>
+
+            <!-- Columna Derecha: Tarifario de Consultas según boceto -->
+            <div class="tabla-responsive" style="margin-bottom:0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Especialidad</th>
+                    <th>Costo / Tarifario</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Infantil / Pediatría</td><td><strong>S/ 30.00 (30%)</strong></td></tr>
+                  <tr><td>General</td><td><strong>S/ 20.00 (20%)</strong></td></tr>
+                  <tr><td>Medicina Interna</td><td><strong>S/ 50.00 (50%)</strong></td></tr>
+                  <tr><td>Traumatología</td><td><strong>S/ 60.00 (60%)</strong></td></tr>
+                  <tr><td>Otras especialidades</td><td><strong>S/ 50.00 (50%)</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- FORO INTERACTIVO DE ATENCIÓN AL PACIENTE -->
+          <div class="foro-box">
+            <h2 style="margin-bottom:0.75rem;">Foro de Atención y Dudas de Pacientes</h2>
+            <form id="form-foro" class="buscador-box">
+              <label for="input-foro-comentario" class="saltar-contenido">Escribe tu comentario o respuesta</label>
+              <input type="text" id="input-foro-comentario" class="input-control" required placeholder="Foro: escribe tu comentario o respuesta para los pacientes...">
+              <button type="submit" class="btn-primario">Publicar</button>
+            </form>
+            <div id="lista-foro-comentarios"></div>
+          </div>
+        </section>
+
+        <!-- VISTA 2: PROFESIONALES (Monitoreo de doctores y sectores) -->
+        <section id="vista-staff" class="vista-panel">
+          <h2 style="margin-bottom:0.75rem;">Monitoreo de Doctores y Jefes de Clínica por Sector</h2>
+          <div id="grid-monitoreo-doctores" class="grid-tarjetas"></div>
+        </section>
+
+        <!-- VISTA 3: VIDEO TUTORIAL (Heurística #10: Ayuda y documentación) -->
+        <section id="vista-tutorial" class="vista-panel">
+          <h2 style="margin-bottom:0.75rem;">Video Tutorial y Guía de Trámites</h2>
+          <div class="clinica-grid-top">
+            <div>
+              <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:12px; border:2px solid var(--borde-color);">
+                <iframe
+                  src="https://www.youtube.com/embed/gQBJfYlDOvA"
+                  title="Video tutorial sobre atención y trámites en Conecta Salud"
+                  style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
+              </div>
+            </div>
+            <div class="tarjeta">
+              <h3>Pasos para seguir un trámite en la clínica</h3>
+              <ol style="padding-left:1.25rem; display:flex; flex-direction:column; gap:0.6rem;">
+                <li><strong>Consulta el tarifario:</strong> Verifica la especialidad y el costo vigente en el panel principal.</li>
+                <li><strong>Registra tu solicitud o pago:</strong> Genera tu orden de atención desde el portal de pacientes o en admisión.</li>
+                <li><strong>Validación en el foro/módulo:</strong> Si requieres cambio de horario, deja tu consulta en el foro para confirmación inmediata.</li>
+                <li><strong>Atención en sector asignado:</strong> Acude al pabellón indicado por tu médico tratante.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

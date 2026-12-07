@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pasarela de Pago | Conecta Salud</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="login-body">
+  <header class="login-topbar">
+    <button type="button" id="btn-tema" class="btn-a11y" onclick="alternarTema()">🌙 Oscuro</button>
+    <div class="accesibilidad-controles">
+      <button type="button" class="btn-a11y" onclick="cambiarTamanoLetra(1)">+A</button>
+      <button type="button" class="btn-a11y" onclick="cambiarTamanoLetra(-1)">-A</button>
+    </div>
+  </header>
+
+  <main id="resumen-pago-url" class="login-card" style="max-width:560px;">
+    <h1 style="color:var(--azul-oscuro); margin-bottom:0.5rem;">💳 Sector de Pago Seguro</h1>
+    <p style="margin-bottom:1rem;">Datos cargados automáticamente desde la URL de selección:</p>
+
+    <div class="tarjeta" style="background-color:var(--bg-dominante); margin-bottom:1.25rem;">
+      <p><strong>Clínica seleccionada:</strong> <span id="pago-clinica">Cargando...</span></p>
+      <p><strong>Servicio / Especialidad:</strong> <span id="pago-servicio">Cargando...</span></p>
+      <p><strong>Tarifa aplicable:</strong> <span id="pago-tarifa" class="badge-costo">Cargando...</span></p>
+      <small style="word-break:break-all; opacity:0.8;">URL activa: <span id="pago-url-actual"></span></small>
+    </div>
+
+    <form id="form-pasarela">
+      <div class="form-grupo">
+        <label for="pago-titular">Nombre del paciente o titular *</label>
+        <input type="text" id="pago-titular" class="input-control" required placeholder="Ej. Miguel Salazar">
+      </div>
+      <div class="form-grupo">
+        <label for="pago-metodo">Método de pago *</label>
+        <select id="pago-metodo" required>
+          <option value="tarjeta">Tarjeta de Débito / Crédito</option>
+          <option value="yape">Billetera Digital (Yape / Plin)</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+        <button type="submit" class="btn-primario" style="flex:1;">Confirmar Pago</button>
+        <a href="pacientes.html" class="btn-secundario">Volver a clínicas</a>
+      </div>
+      <div id="alerta-pago" class="alerta-feedback" role="status"></div>
+    </form>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
