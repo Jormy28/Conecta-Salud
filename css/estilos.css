@@ -1,0 +1,582 @@
+/* ==========================================================================
+   SISTEMA DE DISEÑO (DESIGN SYSTEM) - CONECTA SALUD
+   Paleta Regla 60-30-10:
+   - Dominante (60%): Celeste médico (#e0f2fe / #f0f9ff)
+   - Secundario (30%): Blanco puro (#ffffff)
+   - Acento / Bajo (10%): Azul oscuro profundo (#0f172a / #0369a1)
+   ========================================================================== */
+
+:root {
+  /* Variables Modo Claro (Por defecto) */
+  --bg-dominante: #e0f2fe;
+  --bg-secundario: #ffffff;
+  --bg-suave: #f0f9ff;
+  --azul-acento: #0369a1;
+  --azul-oscuro: #0c4a6e;
+  --azul-hover: #075985;
+  --texto-principal: #0f172a;
+  --texto-secundario: #334155;
+  --borde-color: #bae6fd;
+  --sombra: 0 4px 12px rgba(3, 105, 161, 0.1);
+  --estado-ok-bg: #dcfce7;
+  --estado-ok-txt: #166534;
+  --estado-pend-bg: #fef3c7;
+  --estado-pend-txt: #92400e;
+  /* Diseño Inclusivo: Escala de fuente base manipulable por +A / -A */
+  --escala-fuente: 16px;
+}
+
+/* DISEÑO INCLUSIVO: Modo Oscuro de Alto Contraste */
+[data-tema="oscuro"] {
+  --bg-dominante: #0f172a;
+  --bg-secundario: #1e293b;
+  --bg-suave: #0b1120;
+  --azul-acento: #38bdf8;
+  --azul-oscuro: #7dd3fc;
+  --azul-hover: #0284c7;
+  --texto-principal: #f8fafc;
+  --texto-secundario: #cbd5e1;
+  --borde-color: #334155;
+  --sombra: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --estado-ok-bg: #064e3b;
+  --estado-ok-txt: #a7f3d0;
+  --estado-pend-bg: #78350f;
+  --estado-pend-txt: #fde68a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--escala-fuente);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-suave);
+  color: var(--texto-principal);
+  line-height: 1.6;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* DISEÑO INCLUSIVO: Enlace de salto para lectores de pantalla y teclado */
+.saltar-contenido {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--azul-oscuro);
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+  z-index: 1000;
+  font-weight: bold;
+}
+.saltar-contenido:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Foco visible para navegación por teclado (WCAG 2.1) */
+:focus-visible {
+  outline: 3px solid var(--azul-acento);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   PANTALLA DE INICIO DE SESIÓN (index.html)
+   ========================================================================== */
+.login-body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, var(--bg-dominante) 0%, var(--bg-suave) 100%);
+  padding: 1.5rem;
+}
+
+.login-topbar {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  left: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.login-card {
+  background-color: var(--bg-secundario);
+  border: 2px solid var(--borde-color);
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+  max-width: 480px;
+  width: 100%;
+  padding: 2.25rem;
+  margin-top: 3rem;
+}
+
+.marca-login {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.marca-login h1 {
+  color: var(--azul-oscuro);
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.selector-roles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.rol-btn {
+  background-color: var(--bg-dominante);
+  color: var(--azul-oscuro);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 0.75rem 0.5rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.2s;
+  font-size: 0.9rem;
+}
+
+.rol-btn.activo {
+  background-color: var(--azul-acento);
+  color: #ffffff;
+  border-color: var(--azul-oscuro);
+}
+
+[data-tema="oscuro"] .rol-btn.activo {
+  color: #0f172a;
+}
+
+/* ==========================================================================
+   LAYOUT PRINCIPAL DE DASHBOARD (Pacientes, Doctores, Clínicas)
+   ========================================================================== */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* BARRA LATERAL IZQUIERDA (SIDEBAR) - Color Dominante Celeste */
+.sidebar {
+  width: 270px;
+  background-color: var(--bg-dominante);
+  border-right: 2px solid var(--borde-color);
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.sidebar-top {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.sidebar-header-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.perfil-box {
+  background-color: var(--bg-secundario);
+  border: 1px solid var(--borde-color);
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.avatar-circulo {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: var(--azul-acento);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.6rem;
+  font-size: 1.75rem;
+  font-weight: bold;
+  overflow: hidden;
+}
+
+.avatar-circulo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.nav-btn {
+  width: 100%;
+  text-align: left;
+  background-color: var(--bg-secundario);
+  color: var(--texto-principal);
+  border: 1px solid var(--borde-color);
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.2s;
+}
+
+.nav-btn:hover {
+  border-color: var(--azul-acento);
+  transform: translateX(3px);
+}
+
+/* HEURÍSTICA #1 NIELSEN: Visibilidad del estado del sistema (opción activa) */
+.nav-btn.activo {
+  background-color: var(--azul-acento);
+  color: #ffffff;
+  border-color: var(--azul-acento);
+}
+
+[data-tema="oscuro"] .nav-btn.activo {
+  color: #0f172a;
+}
+
+.sidebar-footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borde-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.redes-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.link-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--azul-oscuro);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+}
+
+.link-social:hover {
+  background-color: var(--bg-secundario);
+}
+
+/* ÁREA DE CONTENIDO PRINCIPAL (Derecha) */
+.main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 2rem;
+  max-width: 100%;
+}
+
+/* BARRA SUPERIOR CON CONTROLES INCLUSIVOS (+A / -A) */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--borde-color);
+}
+
+.accesibilidad-controles {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-a11y {
+  background-color: var(--bg-secundario);
+  color: var(--azul-oscuro);
+  border: 2px solid var(--azul-acento);
+  border-radius: 8px;
+  padding: 0.4rem 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.btn-a11y:hover {
+  background-color: var(--azul-acento);
+  color: #ffffff;
+}
+
+[data-tema="oscuro"] .btn-a11y:hover {
+  color: #0f172a;
+}
+
+/* ==========================================================================
+   COMPONENTES DE INTERFAZ (Tarjetas, Buscadores, Tablas, Formularios)
+   ========================================================================== */
+.vista-panel {
+  display: none;
+}
+.vista-panel.activa {
+  display: block;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.buscador-box {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.input-control, select, textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--borde-color);
+  border-radius: 10px;
+  background-color: var(--bg-secundario);
+  color: var(--texto-principal);
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.input-control:focus, select:focus, textarea:focus {
+  border-color: var(--azul-acento);
+  outline: none;
+}
+
+.grid-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.tarjeta {
+  background-color: var(--bg-secundario);
+  border: 1px solid var(--borde-color);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.tarjeta-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  background-color: var(--bg-dominante);
+}
+
+.badge-costo {
+  display: inline-block;
+  background-color: var(--bg-dominante);
+  color: var(--azul-oscuro);
+  font-weight: 800;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+/* BOTÓN PRINCIPAL (Color Bajo / Acento Azul Oscuro) */
+.btn-primario {
+  background-color: var(--azul-acento);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  transition: background-color 0.2s;
+}
+
+.btn-primario:hover {
+  background-color: var(--azul-hover);
+}
+
+[data-tema="oscuro"] .btn-primario {
+  color: #0f172a;
+}
+
+.btn-secundario {
+  background-color: transparent;
+  color: var(--azul-oscuro);
+  border: 2px solid var(--azul-acento);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+
+/* TABLAS Y ESTADOS */
+.tabla-responsive {
+  width: 100%;
+  overflow-x: auto;
+  background-color: var(--bg-secundario);
+  border-radius: 12px;
+  border: 1px solid var(--borde-color);
+  margin-bottom: 1.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th, td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--borde-color);
+}
+
+th {
+  background-color: var(--bg-dominante);
+  color: var(--azul-oscuro);
+}
+
+.estado-pill {
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+}
+
+.estado-atendido {
+  background-color: var(--estado-ok-bg);
+  color: var(--estado-ok-txt);
+}
+
+.estado-pendiente {
+  background-color: var(--estado-pend-bg);
+  color: var(--estado-pend-txt);
+}
+
+/* LAYOUT DOS COLUMNAS PARA CLÍNICA (Imagen + Tarifario) */
+.clinica-grid-top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.foro-box {
+  background-color: var(--bg-secundario);
+  border: 1px solid var(--borde-color);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.comentario-item {
+  display: flex;
+  gap: 0.85rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--borde-color);
+}
+
+.ayuda-formato {
+  font-size: 0.85rem;
+  color: var(--texto-secundario);
+  margin-top: 0.25rem;
+  display: block;
+}
+
+.form-grupo {
+  margin-bottom: 1.1rem;
+}
+
+.form-grupo label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.alerta-feedback {
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  background-color: var(--estado-ok-bg);
+  color: var(--estado-ok-txt);
+  font-weight: 600;
+  margin-top: 1rem;
+  display: none;
+}
+
+/* ==========================================================================
+   DISEÑO RESPONSIVE (Móviles y Tablets)
+   ========================================================================== */
+@media (max-width: 860px) {
+  .app-layout {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 2px solid var(--borde-color);
+  }
+  .nav-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .clinica-grid-top {
+    grid-template-columns: 1fr;
+  }
+  .main-wrapper {
+    padding: 1rem;
+  }
+}
